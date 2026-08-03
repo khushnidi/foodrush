@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Review Cart - FoodRush{% endblock %}
+
+{% block content %}
+<div class="review-container">
+  <h2>🛒 Review Your Cart</h2>
+
+  {% if items %}
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.product.name }}</td>
+        <td>₹{{ item.product.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.subtotal|floatformat:2 }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="summary">
+    <p class="total-label">Total</p>
+    <p class="total-amount">₹{{ total|floatformat:2 }}</p>
+    <a href="{% url 'core:checkout' %}" class="btn checkout-btn">✅ Proceed to Checkout</a>
+    <a href="{% url 'core:download_bill' %}" class="btn btn-success">📄 Download Bill as PDF</a>
+  </div>
+  {% else %}
+    <p>Your cart is empty.</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/review.css' %}">
+{% endblock %}

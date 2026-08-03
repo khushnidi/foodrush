@@ -1,0 +1,28 @@
+<!-- templates/core/online_payment.html -->
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Online Payment - FoodRush{% endblock %}
+
+{% block content %}
+<div class="container py-5 d-flex flex-column align-items-center justify-content-center" style="min-height: 70vh;">
+  <div id="loading-section" class="text-center">
+    <div class="spinner-border text-primary mb-4" role="status" style="width: 3rem; height: 3rem;">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <h2 class="fw-bold mb-3">Processing Payment</h2>
+    <p class="text-muted">Please wait while we redirect you to the secure payment gateway...</p>
+  </div>
+
+  <div id="qr-section" class="text-center d-none">
+    <h2 class="fw-bold mb-3">Scan to Pay</h2>
+    <img src="{% static 'img/Qr.png' %}" alt="QR Code" class="img-fluid" style="max-width: 300px;">
+    <p class="text-muted mt-3">Scan the QR code above using your preferred payment app to complete the transaction.</p>
+  </div>
+</div>
+<script>
+  setTimeout(() => {
+    document.getElementById('loading-section').classList.add('d-none');
+    document.getElementById('qr-section').classList.remove('d-none');
+  }, 3000); // Adjust delay as needed
+</script>
+{% endblock %}

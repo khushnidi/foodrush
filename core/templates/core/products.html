@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All products</h1>
+<div class="row">
+  {% for p in products %}
+    <div class="col-6 col-md-4 col-lg-3 mb-3">
+      <div class="card h-100">
+        {% if p.image %}
+        <img src="{{ p.image.url }}" class="card-img-top" alt="{{ p.name }}">
+      {% else %}
+        <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+          <span class="text-muted">No image available</span>
+        </div>
+      {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <p class="card-text">₹{{ p.price }}</p>
+          <div class="mt-5 d-flex align-items-center">
+     <a href="{% url 'core:product_detail' p.slug %}" class="btn btn-sm btn-outline-primary me-1">Details</a>
+    <form action="{% url 'core:cart_add' p.id %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-sm btn-outline-success" title="Add to Cart">Add to cart</button>
+     </form>
+    </div>
+      </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No products available.</p>
+  {% endfor %}
+</div>
+{% endblock %}

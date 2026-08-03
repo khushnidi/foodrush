@@ -1,0 +1,70 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}FoodRush-online delivery{% endblock %}</title>
+  {% load static %}
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+  
+</head>
+
+<body style="background-color: #F4F0FA;">
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #b5b682;">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+        <img src="{% static 'img/foodrush.png' %}" alt="FoodRush" height="150">
+      </a>
+      <ul class="navbar-nav m-auto">
+         <li class="nav-item"><a class="nav-link" style="font-weight:bold;" href="{% url 'accounts:login' %}">Login</a></li>
+         <li class="nav-item"><a class="nav-link" style="font-weight:bold;" href="{% url 'core:home' %}">Home</a></li> 
+        <li class="nav-item"><a class="nav-link" style="font-weight:bold;" href="{% url 'core:all_products' %}">Menu</a></li> 
+        <li class="nav-item"><a class="nav-link" style="font-weight:bold;" href="{% url 'core:cart_detail' %}">Cart</a>
+          <li class="nav-item"><a class="nav-link" style="font-weight:bold;" href="{% url 'accounts:logout' %}">logout</a>
+      </li>
+          <form method="get" action="{% url 'core:search' %}" class="d-flex ms-5">
+            <input type="text" name="q" placeholder="Search..." required class="form-control me-2">
+            <button type="submit">🔍</button>
+          </form>
+        </li>
+      </ul>
+    </div>
+    </nav>
+  </header>
+
+  <!-- Flash Messages -->
+  {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+ <!-- footer section -->
+  <footer class="footer_section" style="background-color: #a3b18a;">
+<div class="footer-info bg-gradient-peach">
+        <p>
+         <span id="displayYear"></span><center>&copy; created By khushnidi</center> 
+        </p>
+      </div>
+ </footer>
+
+  <!-- Scripts -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

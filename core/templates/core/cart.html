@@ -1,0 +1,79 @@
+<!-- templates/core/cart.html -->
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Cart - FoodRush{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+  <h2>Your Cart</h2>
+
+  {% if items %}
+  <form method="post" class="cart-form">
+    {% csrf_token %}
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Image</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td class="product-name">{{ item.product.name }}</td>
+
+          <td class="product-image">
+            {% if item.product.image %}
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            {% else %}
+              <img src="{% static 'images/placeholder.png' %}" alt="No image">
+            {% endif %}
+          </td>
+
+          <td class="price">₹{{ item.product.price }}</td>
+
+          <td class="quantity">
+            <input type="number"
+                   name="quantity_{{ item.product.id }}"
+                   value="{{ item.quantity }}"
+                   min="1"
+                   class="qty-input">
+          </td>
+
+          <td class="subtotal">
+            ₹{{ item.product.price|floatformat:2|add:"0"|floatformat:2 }}
+            <!-- Display-only fallback; better to supply subtotal from view -->
+          </td>
+
+          <td class="remove">
+            <a href="{% url 'core:cart_remove' item.product.id %}" class="remove-link">Remove</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart-actions">
+      <button type="submit" class="btn update-btn">Update cart</button>
+    </div>
+  </form>
+
+  <div class="summary">
+    <p class="total-label">Total</p>
+    <p class="total-amount">₹{{ total }}</p>
+    <a href="{% url 'core:review_cart' %}" class="btn review-btn">Review Your Cart</a>
+  </div>
+  {% else %}
+    <p>Your cart is empty.</p>
+    <a href="{% url 'core:all_products' %}" class="btn">Browse products</a>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}

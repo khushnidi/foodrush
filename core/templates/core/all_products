@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">All Products</h2>
+  <div class="row">
+    {% for product in products %}
+      <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100 shadow-sm product-card">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text text-muted">{{ product.description|truncatewords:12 }}</p>
+            <p class="card-text fw-bold">₹{{ product.price }}</p>
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary btn-sm">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center">No products available.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .card-img-top {
+    height: 200px;
+    object-fit: cover;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Logout | FoodRush{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Confirm Logout</h2>
+  <form method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <table class="table table-bordered" style="max-width: 600px; margin: auto;">
+      <tr>
+        <td><label for="username">Username:</label></td>
+        <td><input type="text" id="username" name="username" class="form-control" required></td>
+      </tr>
+      <tr>
+        <td><label for="password">Password:</label></td>
+        <td><input type="password" id="password" name="password" class="form-control" required></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="text-center">
+          <button type="submit" class="btn btn-danger">Yes, Log Me Out</button>
+          <a href="{% url 'core:home' %}" class="btn btn-secondary">Cancel</a>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+{% endblock %}

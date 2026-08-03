@@ -1,0 +1,42 @@
+{% load math_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your FoodRush Bill</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #000; padding: 8px; text-align: center; }
+    th { background-color: #d4edda; }
+    h2 { text-align: center; margin-bottom: 20px; }
+    .total { text-align: right; font-weight: bold; color: green; }
+  </style>
+</head>
+<body>
+  <div class="container my-5 p-4 bg-white rounded shadow">
+    <h2 class="text-center mb-4">🧾 FoodRush Bill Summary</h2>
+    <table class="table table-bordered">
+      <thead class="table-success">
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for key, item in cart.items %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>₹{{ item.price }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.price|mul:item.quantity }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <h4 class="text-end text-success">Total: ₹{{ total }}</h4>
+  </div>
+</body>
+</html>

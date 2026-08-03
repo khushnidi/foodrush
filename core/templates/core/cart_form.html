@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Cart - FoodRush{% endblock %}
+{% block content %}
+
+<div class="container py-4">
+  <h2 class="mb-4 fw-bold">Your Cart</h2>
+
+  {% if items %}
+    <form method="post" action="{% url 'core:cart_detail' %}">
+      {% csrf_token %}
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Product</th>
+              <th style="width: 120px;">Quantity</th>
+              <th>Price</th>
+              <th>Subtotal</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+              <tr>
+                <td>{{ item.product.name }}</td>
+                <td>
+                  <input type="number" name="quantity_{{ item.product.id }}" value="{{ item.quantity }}" min="1" class="form-control form-control-sm">
+                </td>
+                <td>₹{{ item.product.price }}</td>
+                <td>₹{{ item.product.price|floatformat:2|add:item.quantity|floatformat:2 }}</td>
+                <td>
+                  <a href="{% url 'core:cart_remove' item.product.id %}" class="btn btn-sm btn-outline-danger">Remove</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-4">
+        <button type="submit" class="btn btn-success">Update Cart</button>
+        <h5 class="mb-0">Total: ₹{{ total }}</h5>
+        <a href="{% url 'core:checkout' %}" class="btn btn-primary">Proceed to Checkout</a>
+      </div>
+    </form>
+  {% else %}
+    <p class="text-muted">Your cart is empty.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
